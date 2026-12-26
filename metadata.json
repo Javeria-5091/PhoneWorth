@@ -1,0 +1,6 @@
+{
+  "name": "PhoneWorth",
+  "description": "Price, compare, forecast, and research used smartphones in Pakistan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
