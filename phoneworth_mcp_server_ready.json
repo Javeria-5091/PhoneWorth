@@ -1,0 +1,312 @@
+{
+  "name": "PhoneWorth MCP Server",
+  "nodes": [
+    {
+      "id": "MCP Server",
+      "name": "MCP Server",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2,
+      "position": [
+        300,
+        0
+      ],
+      "parameters": {
+        "path": "phoneworth"
+      },
+      "webhookId": "phoneworth-mcp"
+    },
+    {
+      "id": "get_options",
+      "name": "get_options",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "toolDescription": "List available brands and models.",
+        "url": "https://magnificent-willing-feeding-distance.trycloudflare.com/options",
+        "options": {}
+      }
+    },
+    {
+      "id": "estimate_price",
+      "name": "estimate_price",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "toolDescription": "Estimate the PKR price of a used phone.",
+        "url": "https://magnificent-willing-feeding-distance.trycloudflare.com/predict",
+        "options": {},
+        "method": "POST",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ brand: $fromAI('brand', 'Brand, e.g. Samsung', 'string'), model: $fromAI('model', 'Exact model name, e.g. Galaxy A54', 'string'), ram_gb: $fromAI('ram_gb', 'RAM in GB', 'number'), storage_gb: $fromAI('storage_gb', 'Storage in GB', 'number'), age_months: $fromAI('age_months', 'Age in months', 'number'), battery_health: $fromAI('battery_health', 'Battery health percent', 'number'), condition: $fromAI('condition', 'Excellent, Good or Fair', 'string'), pta_approved: $fromAI('pta_approved', 'Yes or No', 'string'), has_box: $fromAI('has_box', 'Yes or No', 'string'), city: $fromAI('city', 'City', 'string') }) }}"
+      }
+    },
+    {
+      "id": "compare_listing",
+      "name": "compare_listing",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "toolDescription": "Judge a seller's asking price.",
+        "url": "https://magnificent-willing-feeding-distance.trycloudflare.com/compare",
+        "options": {},
+        "method": "POST",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ brand: $fromAI('brand', 'Brand, e.g. Samsung', 'string'), model: $fromAI('model', 'Exact model name, e.g. Galaxy A54', 'string'), ram_gb: $fromAI('ram_gb', 'RAM in GB', 'number'), storage_gb: $fromAI('storage_gb', 'Storage in GB', 'number'), age_months: $fromAI('age_months', 'Age in months', 'number'), battery_health: $fromAI('battery_health', 'Battery health percent', 'number'), condition: $fromAI('condition', 'Excellent, Good or Fair', 'string'), pta_approved: $fromAI('pta_approved', 'Yes or No', 'string'), has_box: $fromAI('has_box', 'Yes or No', 'string'), city: $fromAI('city', 'City', 'string'), asking_price_pkr: $fromAI('asking_price_pkr', 'Asking price in PKR', 'number') }) }}"
+      }
+    },
+    {
+      "id": "market_analytics",
+      "name": "market_analytics",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        300
+      ],
+      "parameters": {
+        "toolDescription": "Average prices by brand, age, condition and city.",
+        "url": "https://magnificent-willing-feeding-distance.trycloudflare.com/analytics",
+        "options": {}
+      }
+    },
+    {
+      "id": "forecast_price",
+      "name": "forecast_price",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        300
+      ],
+      "parameters": {
+        "toolDescription": "Resale value after 6, 12 and 24 months.",
+        "url": "https://magnificent-willing-feeding-distance.trycloudflare.com/forecast",
+        "options": {},
+        "method": "POST",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ brand: $fromAI('brand', 'Brand, e.g. Samsung', 'string'), model: $fromAI('model', 'Exact model name, e.g. Galaxy A54', 'string'), ram_gb: $fromAI('ram_gb', 'RAM in GB', 'number'), storage_gb: $fromAI('storage_gb', 'Storage in GB', 'number'), age_months: $fromAI('age_months', 'Age in months', 'number'), battery_health: $fromAI('battery_health', 'Battery health percent', 'number'), condition: $fromAI('condition', 'Excellent, Good or Fair', 'string'), pta_approved: $fromAI('pta_approved', 'Yes or No', 'string'), has_box: $fromAI('has_box', 'Yes or No', 'string'), city: $fromAI('city', 'City', 'string') }) }}"
+      }
+    },
+    {
+      "id": "value_factors",
+      "name": "value_factors",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        480
+      ],
+      "parameters": {
+        "toolDescription": "What would raise the value.",
+        "url": "https://magnificent-willing-feeding-distance.trycloudflare.com/value-factors",
+        "options": {},
+        "method": "POST",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ brand: $fromAI('brand', 'Brand, e.g. Samsung', 'string'), model: $fromAI('model', 'Exact model name, e.g. Galaxy A54', 'string'), ram_gb: $fromAI('ram_gb', 'RAM in GB', 'number'), storage_gb: $fromAI('storage_gb', 'Storage in GB', 'number'), age_months: $fromAI('age_months', 'Age in months', 'number'), battery_health: $fromAI('battery_health', 'Battery health percent', 'number'), condition: $fromAI('condition', 'Excellent, Good or Fair', 'string'), pta_approved: $fromAI('pta_approved', 'Yes or No', 'string'), has_box: $fromAI('has_box', 'Yes or No', 'string'), city: $fromAI('city', 'City', 'string') }) }}"
+      }
+    },
+    {
+      "id": "valuation_report",
+      "name": "valuation_report",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        480
+      ],
+      "parameters": {
+        "toolDescription": "Full valuation report.",
+        "url": "https://magnificent-willing-feeding-distance.trycloudflare.com/report",
+        "options": {},
+        "method": "POST",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ brand: $fromAI('brand', 'Brand, e.g. Samsung', 'string'), model: $fromAI('model', 'Exact model name, e.g. Galaxy A54', 'string'), ram_gb: $fromAI('ram_gb', 'RAM in GB', 'number'), storage_gb: $fromAI('storage_gb', 'Storage in GB', 'number'), age_months: $fromAI('age_months', 'Age in months', 'number'), battery_health: $fromAI('battery_health', 'Battery health percent', 'number'), condition: $fromAI('condition', 'Excellent, Good or Fair', 'string'), pta_approved: $fromAI('pta_approved', 'Yes or No', 'string'), has_box: $fromAI('has_box', 'Yes or No', 'string'), city: $fromAI('city', 'City', 'string') }) }}"
+      }
+    },
+    {
+      "id": "recommend_phones",
+      "name": "recommend_phones",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        480
+      ],
+      "parameters": {
+        "toolDescription": "Suggest phones within a budget.",
+        "url": "https://magnificent-willing-feeding-distance.trycloudflare.com/recommend",
+        "options": {},
+        "method": "POST",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ budget_pkr: $fromAI('budget_pkr', 'Budget in PKR', 'number'), min_ram_gb: $fromAI('min_ram_gb', 'Minimum RAM, 0 if not given', 'number'), min_storage_gb: $fromAI('min_storage_gb', 'Minimum storage, 0 if not given', 'number') }) }}"
+      }
+    },
+    {
+      "id": "compare_two_phones",
+      "name": "compare_two_phones",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        480
+      ],
+      "parameters": {
+        "toolDescription": "Compare two used phones.",
+        "url": "https://magnificent-willing-feeding-distance.trycloudflare.com/compare-phones",
+        "options": {},
+        "method": "POST",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ first: { brand: $fromAI('first_brand', 'Brand, e.g. Samsung', 'string'), model: $fromAI('first_model', 'Exact model name, e.g. Galaxy A54', 'string'), ram_gb: $fromAI('first_ram_gb', 'RAM in GB', 'number'), storage_gb: $fromAI('first_storage_gb', 'Storage in GB', 'number'), age_months: $fromAI('first_age_months', 'Age in months', 'number'), battery_health: $fromAI('first_battery_health', 'Battery health percent', 'number'), condition: $fromAI('first_condition', 'Excellent, Good or Fair', 'string'), pta_approved: $fromAI('first_pta_approved', 'Yes or No', 'string'), has_box: $fromAI('first_has_box', 'Yes or No', 'string'), city: $fromAI('first_city', 'City', 'string') }, second: { brand: $fromAI('second_brand', 'Brand, e.g. Samsung', 'string'), model: $fromAI('second_model', 'Exact model name, e.g. Galaxy A54', 'string'), ram_gb: $fromAI('second_ram_gb', 'RAM in GB', 'number'), storage_gb: $fromAI('second_storage_gb', 'Storage in GB', 'number'), age_months: $fromAI('second_age_months', 'Age in months', 'number'), battery_health: $fromAI('second_battery_health', 'Battery health percent', 'number'), condition: $fromAI('second_condition', 'Excellent, Good or Fair', 'string'), pta_approved: $fromAI('second_pta_approved', 'Yes or No', 'string'), has_box: $fromAI('second_has_box', 'Yes or No', 'string'), city: $fromAI('second_city', 'City', 'string') } }) }}"
+      }
+    },
+    {
+      "id": "model_info",
+      "name": "model_info",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        480
+      ],
+      "parameters": {
+        "toolDescription": "Model accuracy and data source.",
+        "url": "https://magnificent-willing-feeding-distance.trycloudflare.com/model-info",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "get_options": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "estimate_price": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "compare_listing": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "market_analytics": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "forecast_price": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "value_factors": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "valuation_report": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "recommend_phones": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "compare_two_phones": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "model_info": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
